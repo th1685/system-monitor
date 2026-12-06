@@ -62,14 +62,16 @@ void init_curses(void);
 
 
 int main(int argc, char* argv[]) { //sysmon -f "/file/path/to/log" -v for ncurses output
-    if (argc > 4) { fprintf(stderr, "too many arguments.\nUsage: %s [-h] [-v] [-f file]\n", argv[0]); return -1; }
+    if (argc > 4) {
+        fprintf(stderr, "too many arguments.\nUsage: %s [-h] [-v] [-f filepath]\n", argv[0]);
+        return -1;
+    }
     
-    char *homedir, *default_filepath;
+    char *homedir;
     char filepath[128];
     if ((homedir = getenv("HOME")) == NULL) return -1;
     
-    default_filepath = strcat(homedir, "/monitor.json");
-    strcpy(filepath, default_filepath);
+    snprintf(filepath, sizeof(filepath), "%s/monitor.json", homedir);
 
     int ncurses_output = 0;
     int opt;
@@ -80,14 +82,17 @@ int main(int argc, char* argv[]) { //sysmon -f "/file/path/to/log" -v for ncurse
                 fprintf(stdout, "-v: ncurses output\n"
                        "-f: specify filepath\n");
                 return 0;
+
             case 'v':
                 ncurses_output = 1;
                 break;
+
             case 'f':
-                strcpy(filepath, optarg);
+                snprintf(filepath, sizeof(filepath), "%s/monitor.json", optarg);
                 break;
+
             default:
-                fprintf(stderr, "Usage: %s [-h] [-v] [-f file]\n", argv[0]);
+                fprintf(stderr, "Usage: %s [-h] [-v] [-f filepath]\n", argv[0]);
                 return -1;
         }
     }
