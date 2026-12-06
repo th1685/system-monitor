@@ -111,8 +111,8 @@ int main(int argc, char* argv[]) { //sysmon -f "/file/path/to/log" -v for ncurse
         init_curses();
         clear();
 
-        printw("system-monitor -- press 'q' to quit.\noutput: %s\n", filepath);
-        printw("uptime: \n");
+        printw("system-monitor -- press 'q' to quit.\noutput %s\n", filepath);
+        printw("uptime \n");
         
         while ((ch = getch()) != 'q') {
             move(2, 8);
