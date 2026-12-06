@@ -13,6 +13,7 @@
 
 #if defined(__APPLE__) || defined(__MACH__)
     #define PLATFORM_MACOS
+    #include <IOKit/IOKitLib.h>
     #include <mach/mach.h>
     #include <mach/mach_host.h>
     #include <sys/sysctl.h>
@@ -223,10 +224,19 @@ int sample_cpu(cpu_sample_t *out) {
     host_cpu_load_info_data_t info;
     mach_msg_type_number_t cpu_count = HOST_CPU_LOAD_INFO_COUNT;
 
-    kern_return_t cpu_kr = host_statistics64(mach_host_self(),
-                                        HOST_CPU_LOAD_INFO,
-                                        (host_info64_t)&info,
-                                        &cpu_count);
+    kern_return_t cpu_kr = host_statistics64(
+        mach_host_self(),
+        HOST_CPU_LOAD_INFO,
+        (host_info64_t)&info,
+        &cpu_count
+    );
+    
+    io_service_t service = IOServiceGetMatchingService(
+        kIOMainPortDefault,
+        IOServiceMatching("AppleSMC")
+    );
+
+    /* kern_return_t cpu_temp = IOConnectCallStructMethod(); */
 
     if (cpu_kr != KERN_SUCCESS) {
         fprintf(stderr, "host_statistics64(HOST_CPU_LOAD_INFO) failed: %s\n",
@@ -457,14 +467,14 @@ void init_curses(void) {
 
     if (has_colors()) {
         start_color();
-        use_default_colors();
+        short bg = (use_default_colors() == OK) ? -1 : COLOR_BLACK;
 
         init_color(COLOR_YELLOW, 1000, 750, 0);
 
         init_pair(1, -1, -1);
-        init_pair(2, COLOR_RED, -1);
-        init_pair(3, COLOR_YELLOW, -1);
-        init_pair(4, COLOR_GREEN, -1);
-        init_pair(5, COLOR_BLUE, -1);
+        init_pair(2, COLOR_RED, bg);
+        init_pair(3, COLOR_YELLOW, bg);
+        init_pair(4, COLOR_GREEN, bg);
+        init_pair(5, COLOR_BLUE, bg);
     }
 }
