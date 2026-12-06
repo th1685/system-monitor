@@ -1,29 +1,32 @@
 # system-monitor
 A minimal system resources monitor.
 
-Reads contents of `/proc` (UNIX) or Mach API (macOS) to calculate resource usage with `curses` output. Snapshots to a `JSON` which can be read by other tools.
+Reads the contents of `/proc` (UNIX) or uses the Mach API (macOS) to calculate resource usage.
+Has optional `curses` output. Snapshots to a `JSON` which can be read by other tools.
 
 ```
-sys-monitor : uptime  6s: 6m:19h:0d
-press 'q' to quit. output: ./monitor.json
-     cpu =  17.65% [ ||||||||                                           ]
-  memory =  42.72% [ |||||||||||||||||||||                              ]
- load_1m =   1.96% [                                                    ]
- load_5m =   1.78% [                                                    ]
-load_15m =   2.01% [ |                                                  ]
+system-monitor -- press 'q' to quit.
+output ~/monitor.json
+uptime  25s: 5m:15h:98d
+
+     cpu =   9.32% [ ||||                                               ]
+  memory =  43.81% [ |||||||||||||||||||||                              ]
+ load_1m =   1.60% [                                                    ]
+ load_5m =   1.82% [                                                    ]
+load_15m =   2.45% [ |                                                  ]
 ```
 
 Output file:
 ```
 {
-  "cpu_pct": 17.65,
-  "mem_used_b": 3434201088,
-  "mem_total_b": 8001028096,
-  "mem_used_pct": 42.72,
-  "load_1m": 1.96,
-  "load_5m": 1.78,
-  "load_15m": 2.01,
-  "timestamp": 1781637051,
-  "uptime": " 6s: 6m:19h:0d"
+  "cpu_pct": 9.32,
+  "mem_used_kb": 3423944,
+  "mem_total_kb": 7815440,
+  "mem_used_pct": 43.81,
+  "load_1m": 1.60,
+  "load_5m": 1.82,
+  "load_15m": 2.45,
+  "timestamp": 1796570270,
+  "uptime": "25s: 5m:15h:98d"
 }
 ```
