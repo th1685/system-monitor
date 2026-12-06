@@ -109,14 +109,16 @@ int main(int argc, char* argv[]) { //sysmon -f "/file/path/to/log" -v for ncurse
 
     if (ncurses_output) { 
         init_curses();
+        clear();
 
-        printw("sys-monitor : uptime %s\npress 'q' to quit. output: %s\n", datetime, filepath);
+        printw("system-monitor -- press 'q' to quit.\noutput: %s\n", filepath);
+        printw("uptime: \n");
         
         while ((ch = getch()) != 'q') {
-            move(0, 21);
+            move(2, 8);
             datetime = uptime_to_datetime(get_uptime());
             printw(datetime, NULL);
-            move(2, 0);
+            move(4, 0);
 
             if (sample_loop(&s, &cpu0, &mem0, interval) != 0) return -1;
 
