@@ -4,7 +4,19 @@ A minimal system resources monitor.
 Reads the contents of `/proc` (UNIX) or uses the Mach API (macOS) to calculate resource usage.
 Has optional `curses` output. Snapshots to a `JSON` which can be read by other tools.
 
+## usage
+```bash
+./sysmon [-h] [-v] [-f filepath]
+
+  -h: help
+  -v: ncurses output
+  -f: log filepath
 ```
+requires at least one argument.
+
+## output
+
+```bash
 system-monitor -- press 'q' to quit.
 output ~/monitor.json
 uptime  25s: 5m:15h:98d
@@ -17,7 +29,7 @@ load_15m =   2.45% [ |                                                  ]
 ```
 
 Output file:
-```
+```bash
 {
   "cpu_pct": 9.32,
   "mem_used_kb": 3423944,
