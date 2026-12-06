@@ -62,8 +62,8 @@ void init_curses(void);
 
 
 int main(int argc, char* argv[]) { //sysmon -f "/file/path/to/log" -v for ncurses output
-    if (argc > 4) {
-        fprintf(stderr, "too many arguments.\nUsage: %s [-h] [-v] [-f filepath]\n", argv[0]);
+    if (argc > 4 || argc < 2) {
+        fprintf(stderr, "incorrect arguments.\nUsage: %s [-h] [-v] [-f filepath]\n", argv[0]);
         return -1;
     }
     
