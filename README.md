@@ -21,11 +21,11 @@ system-monitor -- press 'q' to quit.
 output ~/monitor.json
 uptime  25s: 5m:15h:98d
 
-     cpu =   9.32% [ ||||                                               ]
-  memory =  43.81% [ |||||||||||||||||||||                              ]
- load_1m =   1.60% [                                                    ]
- load_5m =   1.82% [                                                    ]
-load_15m =   2.45% [ |                                                  ]
+    cpu% =   9.32 [ ||||                                               ]
+ memory% =  43.81 [ |||||||||||||||||||||                              ]
+ load_1m =   1.60 [                                                    ]
+ load_5m =   1.82 [                                                    ]
+load_15m =   2.45 [ |                                                  ]
 ```
 
 Output file:

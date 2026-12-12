@@ -129,8 +129,8 @@ int main(int argc, char* argv[]) { //sysmon -f "/file/path/to/log" -v for ncurse
 
             double mem_used_pct = 100.0 * (double)s.mem_used_b / (double)s.mem_total_b;
 
-            printw_status_line("cpu", s.cpu_pct, progress_bar(s.cpu_pct, progress_bar_width));
-            printw_status_line("memory", mem_used_pct, progress_bar(mem_used_pct, progress_bar_width));
+            printw_status_line("cpu%", s.cpu_pct, progress_bar(s.cpu_pct, progress_bar_width));
+            printw_status_line("memory%", mem_used_pct, progress_bar(mem_used_pct, progress_bar_width));
             printw_status_line("load_1m", s.loads[0], progress_bar(s.loads[0], progress_bar_width));
             printw_status_line("load_5m", s.loads[1], progress_bar(s.loads[1], progress_bar_width));
             printw_status_line("load_15m", s.loads[2], progress_bar(s.loads[2], progress_bar_width));
@@ -404,7 +404,7 @@ const char* progress_bar(double pct, int width) {
 
 void printw_status_line(char* name, double stat, const char* bar) {
     attron(COLOR_PAIR(1));
-    printw("%8s = %6.2f%% [ ", name, stat);
+    printw("%8s = %6.2f [ ", name, stat);
     if (stat < 100.00 && stat >= 80.0) {
         attron(COLOR_PAIR(2));
     } else if (stat < 80.0 && stat >= 50.0) {
