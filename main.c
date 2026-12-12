@@ -421,8 +421,8 @@ void printw_status_line(char* name, double stat, const char* bar) {
 
 
 void write_status(const char* out_path, snapshot* s, char* datetime) {
-    // Write to a temp file on the same filesystem, then rename()
-    // rename() is atomic on POSIX — the swap is instantaneous
+    /* Write to a temp file on the same filesystem, then rename()
+       rename() is atomic on POSIX so the swap is instantaneous */
     char tmp_path[256];
     snprintf(tmp_path, sizeof(tmp_path), "%s.tmp", out_path);
 
@@ -456,7 +456,7 @@ void write_status(const char* out_path, snapshot* s, char* datetime) {
 
     fflush(f);
     #if defined(PLATFORM_UNIX)
-    fsync(fileno(f)); // ensure it's on disk before the rename
+    fsync(fileno(f)); /* ensure it's on disk before the rename */
     #elif defined(PLATFORM_MACOS)
     fcntl(fileno(f), F_FULLFSYNC);
     #endif
